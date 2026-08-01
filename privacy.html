@@ -40,7 +40,7 @@
 </nav>
 
 <h1>Privacy Policy</h1>
-<p class="subtitle">Last updated: February 2026</p>
+<p class="subtitle">Last updated: August 2026</p>
 
 <!-- 1. Introduction -->
 <h2>1. Introduction</h2>
@@ -69,14 +69,14 @@
     <li>Device identifiers, advertising IDs, or hardware identifiers</li>
     <li>IP addresses or network information</li>
     <li>Location data (coordinates, GPS, or geolocation)</li>
-    <li>Usage analytics, behavioural data, or interaction logs</li>
+    <li>Identifiable usage analytics, behavioural profiles, or interaction logs tied to you (the App sends only anonymous, aggregate event counts that contain no personal data — see Sections 5.3 and 6)</li>
     <li>Browsing history or app usage patterns</li>
     <li>Crash reports or diagnostic data</li>
     <li>Financial information, wallet balances, or transaction history</li>
     <li>Biometric data of any kind</li>
     <li>Contacts, calendar data, photos, or any other on-device data</li>
 </ul>
-<p>We have no servers, databases, or cloud infrastructure that receive data from the App. There is no backend service, no user accounts, and no data pipeline of any kind.</p>
+<p>Aside from the anonymous, aggregate usage analytics described in Section 5.3, we operate no servers, databases, or cloud infrastructure that receive personal data from the App. There are no user accounts and no personal-data pipeline of any kind — the analytics service stores only non-identifying aggregate counts and never receives your identity, device identifiers, wallet address, or prayer activity.</p>
 
 <!-- 4. Local Storage -->
 <h2>4. Local Storage</h2>
@@ -135,14 +135,26 @@
 <h3>5.2 Solana Mobile Wallet Adapter (MWA)</h3>
 <p>Wallet connection uses the Solana Mobile Wallet Adapter protocol with Sign In With Solana (SIWS). This communication occurs locally between the App and your installed wallet app (e.g., Solflare, Phantom) via Android intents. No data is sent to MidMightBit Games servers.</p>
 
-<h3>5.3 No Other Network Requests</h3>
-<p>ChotkiSol does not make any other network requests. There are no analytics endpoints, advertising networks, crash reporting services, remote configuration servers, or any other external connections.</p>
+<h3>5.3 Anonymous Usage Analytics</h3>
+<div class="highlight">
+    <p><strong>Endpoint:</strong> chotkisol-analytics.vercel.app<br>
+    <strong>Purpose:</strong> Understand roughly how many people use the App and in which countries, to guide development<br>
+    <strong>Data sent:</strong> An anonymous event name only (e.g., "app_open", "rope_completed"). No IP address is stored — approximate country/city is derived at the server edge and only that label is kept. No user ID, device ID, advertising ID, wallet address, or prayer/journal content is ever sent<br>
+    <strong>When:</strong> On ordinary in-app events; the call is fire-and-forget and fails silently when offline, so the App works fully without it</p>
+</div>
+<p>Only aggregate counts by event type, country, and date are retained (for example, "12 app opens in Australia on 2026-08-01"). Because the data is anonymous and aggregate, it is not personal data under the GDPR (Recital 26), CCPA, LGPD, APPI, or PIPA, and it cannot be traced back to you or your device. The live figures are publicly viewable at <a href="https://chotkisol-analytics.vercel.app/public-stats">chotkisol-analytics.vercel.app/public-stats</a>.</p>
+
+<h3>5.4 Patron Unlock Payment (Optional)</h3>
+<p>If you choose the optional one-time "Patron" unlock, you sign and submit a payment in SOL or SKR directly from your own wallet to the developer's wallet address on the Solana network. The transaction is recorded on the public Solana blockchain, which is outside our control; anyone can view on-chain data. To restore a previous unlock on a new install or device, the App reads your connected wallet's public on-chain history to confirm the payment. We never receive or store card details, and your wallet address is never transmitted to us or to the analytics service.</p>
+
+<h3>5.5 No Other Network Requests</h3>
+<p>ChotkiSol makes no other network requests. There are no advertising networks, crash reporting services, remote configuration servers, or third-party tracking connections of any kind.</p>
 
 <!-- 6. No Accounts, No Analytics, No Advertising, No Tracking -->
-<h2>6. No Accounts, No Analytics, No Advertising, No Tracking</h2>
+<h2>6. No Accounts, No Third-Party Analytics, No Advertising, No Tracking</h2>
 <ul>
     <li><strong>No Accounts:</strong> ChotkiSol does not require or offer user account creation. There is no registration, login, or authentication system (apart from optional wallet verification via SIWS).</li>
-    <li><strong>No Analytics:</strong> We do not use Google Analytics, Firebase Analytics, Mixpanel, Amplitude, or any other analytics platform. We do not collect usage statistics, session data, screen views, or interaction events.</li>
+    <li><strong>No Third-Party Analytics:</strong> We do not use Google Analytics, Firebase Analytics, Mixpanel, Amplitude, or any other third-party analytics platform. The only usage data collected is the anonymous, aggregate event count described in Section 5.3 — sent to our own service, containing no personal data, no session replay, no screen views, and no cross-app interaction events.</li>
     <li><strong>No Advertising:</strong> ChotkiSol contains no advertisements. We do not integrate any advertising SDKs, ad networks, or mediation platforms. There are no ad identifiers collected or shared.</li>
     <li><strong>No Tracking:</strong> We do not use cookies, tracking pixels, fingerprinting, or any other tracking technology. We do not build user profiles or track behaviour across apps or websites.</li>
 </ul>
@@ -214,7 +226,7 @@
     <p><strong>No personal data leaves your device.</strong> Therefore, there are no international data transfers.</p>
 </div>
 <p>Since ChotkiSol does not collect, process, or store personal data on any server, the question of international data transfers does not arise. There is no data to transfer between jurisdictions. Your locally stored preferences remain on your device in your jurisdiction at all times.</p>
-<p>The only network communication (Solana RPC requests) involves a pseudonymous wallet public address sent directly from your device to the decentralised Solana network. This is not a transfer of personal data as defined by the GDPR, CCPA, or equivalent regulations.</p>
+<p>The App's network communications — Solana RPC and Patron-payment requests (a pseudonymous wallet public address sent directly from your device to the decentralised Solana network) and the anonymous aggregate analytics event described in Section 5.3 — carry no personal data as defined by the GDPR, CCPA, or equivalent regulations. Approximate country/city for analytics is derived at the server edge and never linked to you.</p>
 
 <!-- 11. Data Security -->
 <h2>11. Data Security</h2>
